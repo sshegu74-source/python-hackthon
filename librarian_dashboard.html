@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Librarian Dashboard{% endblock %}
+
+{% block content %}
+<h1>Librarian Dashboard</h1>
+
+<div class="stats">
+  <div class="stat"><span class="num">{{ books|length }}</span><span>Book titles</span></div>
+  <div class="stat"><span class="num">{{ loans|length }}</span><span>Books issued now</span></div>
+  <div class="stat {% if overdue_count %}danger{% endif %}"><span class="num">{{ overdue_count }}</span><span>Overdue</span></div>
+</div>
+
+<h2>All Issued Books</h2>
+{% if loans %}
+<table>
+  <thead>
+    <tr><th>Student Name</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for loan in loans %}
+    <tr>
+      <td>{{ loan.full_name }}</td>
+      <td>{{ loan.title }}</td>
+      <td>{{ loan.issue_date }}</td>
+      <td>{{ loan.due_date }}</td>
+      <td>
+        {% if loan.overdue %}<span class="badge late">OVERDUE</span>
+        {% else %}<span class="badge ok">On time</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No books are issued right now.</p>
+{% endif %}
+
+<h2>Book Catalogue</h2>
+<table>
+  <thead>
+    <tr><th>Book ID</th><th>Title</th><th>Author</th><th>Copies Available</th></tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+    <tr>
+      <td>{{ book.id }}</td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>
+        {% if book.copies_available == 0 %}<span class="not-available">Not available</span>
+        {% else %}{{ book.copies_available }}{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

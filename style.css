@@ -1,0 +1,105 @@
+/* College Library - stylesheet */
+:root {
+  --navy: #1f3a5f;
+  --blue: #2e75b6;
+  --bg: #f0f3f8;
+  --text: #222;
+  --green: #1e6b34;
+  --green-bg: #e3f6e8;
+  --red: #b91c1c;
+  --red-bg: #fde8e8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 28px;
+}
+.topbar .brand { font-size: 20px; font-weight: bold; }
+.topbar nav { display: flex; align-items: center; gap: 18px; }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.topbar .user { color: #cfe0f2; }
+
+/* ---- layout ---- */
+.container { width: 92%; max-width: 1000px; margin: 24px auto; }
+h1 { color: var(--navy); }
+h2 { color: var(--navy); margin-top: 32px; }
+.muted { color: #666; }
+.empty { background: #fff; padding: 16px; border-radius: 8px; color: #666; }
+form.inline { display: inline; margin: 0; }
+
+/* ---- summary cards ---- */
+.stats { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+.stat {
+  background: #fff;
+  border-top: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 14px 22px;
+  min-width: 160px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.stat .num { display: block; font-size: 30px; font-weight: bold; color: var(--navy); }
+.stat.danger { border-top-color: var(--red); }
+.stat.danger .num { color: var(--red); }
+
+/* ---- tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e3e8ef; }
+th { background: #e8edf4; color: var(--navy); }
+.not-available { color: var(--red); font-weight: bold; }
+
+/* ---- badges ---- */
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; }
+.badge.ok { background: var(--green-bg); color: var(--green); }
+.badge.late { background: var(--red-bg); color: var(--red); }
+
+/* ---- flash messages ---- */
+.flash { padding: 11px 14px; border-radius: 6px; margin-bottom: 14px; }
+.flash.success { background: var(--green-bg); color: var(--green); }
+.flash.error { background: var(--red-bg); color: var(--red); }
+
+/* ---- buttons and inputs ---- */
+.btn { border: 0; border-radius: 5px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #1f5d94; }
+.btn-light { background: #e8edf4; color: var(--navy); }
+.btn:disabled { background: #c5ccd6; color: #fff; cursor: not-allowed; }
+.full { width: 100%; }
+input[type=text], input[type=password], input[type=date] {
+  padding: 8px; border: 1px solid #bbb; border-radius: 5px; font-size: 14px;
+}
+
+/* ---- login page ---- */
+.login-card {
+  background: #fff;
+  width: 360px;
+  max-width: 100%;
+  margin: 60px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+.login-card h1 { margin-top: 0; text-align: center; }
+.login-card label { display: block; margin-top: 12px; font-weight: bold; }
+.login-card input[type=text], .login-card input[type=password] { width: 100%; margin: 6px 0 14px; }
+.demo-box { margin-top: 20px; text-align: center; border-top: 1px solid #e3e8ef; padding-top: 10px; }

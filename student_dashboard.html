@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h1>Student Dashboard</h1>
+
+<div class="stats">
+  <div class="stat"><span class="num">{{ loans|length }} / {{ max_books }}</span><span>Books held</span></div>
+  <div class="stat {% if overdue_count %}danger{% endif %}"><span class="num">{{ overdue_count }}</span><span>Overdue books</span></div>
+</div>
+
+{% if overdue_count %}
+<div class="flash error">You have {{ overdue_count }} overdue book(s). Please return them. Fine: Rs. 2 per day, maximum Rs. 50 per book.</div>
+{% endif %}
+
+<h2>Book Catalogue</h2>
+<table>
+  <thead>
+    <tr><th>Book ID</th><th>Title</th><th>Author</th><th>Copies Available</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+    <tr>
+      <td>{{ book.id }}</td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>
+        {% if book.copies_available == 0 %}
+          <span class="not-available">Not available</span>
+        {% else %}
+          {{ book.copies_available }}
+        {% endif %}
+      </td>
+      <td>
+        <form method="post" action="{{ url_for('issue_book', book_id=book.id) }}" class="inline">
+          {% if book.copies_available == 0 %}
+            <button type="submit" class="btn btn-primary" disabled title="No copies available">Issue</button>
+          {% elif book.id in held_book_ids %}
+            <button type="submit" class="btn btn-primary" disabled title="You already hold this book">Held</button>
+          {% elif at_limit %}
+            <button type="submit" class="btn btn-primary" disabled title="You already hold 3 books">Issue</button>
+          {% else %}
+            <button type="submit" class="btn btn-primary">Issue</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>My Issued Books</h2>
+{% if loans %}
+<table>
+  <thead>
+    <tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Return the book</th></tr>
+  </thead>
+  <tbody>
+    {% for loan in loans %}
+    <tr>
+      <td>{{ loan.title }}</td>
+      <td>{{ loan.issue_date }}</td>
+      <td>{{ loan.due_date }}</td>
+      <td>
+        {% if loan.overdue %}<span class="badge late">OVERDUE</span>
+        {% else %}<span class="badge ok">On time</span>{% endif %}
+      </td>
+      <td>
+        <form method="post" action="{{ url_for('return_book', loan_id=loan.id) }}" class="inline">
+          <input type="date" name="return_date" value="{{ today }}" min="{{ loan.issue_date }}" required>
+          <button type="submit" class="btn btn-primary">Return</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">You are not holding any books.</p>
+{% endif %}
+{% endblock %}
